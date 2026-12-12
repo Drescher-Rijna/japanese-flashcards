@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "seed:vocabulary": "node scripts/generate-vocabulary.mjs",
-    "test:vocabulary": "node scripts/test-vocabulary.mjs"
+    "test:vocabulary": "node scripts/test-vocabulary.mjs",
+    "seed:supabase": "node scripts/generate-supabase-migration.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
