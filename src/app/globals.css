@@ -58,4 +58,12 @@ button{cursor:pointer}
 .kana-grid button{height:76px;border:1px solid var(--line);border-radius:10px;background:white;font-size:24px}
 .export-actions{display:flex;gap:10px;flex-wrap:wrap}
 .summary{margin-top:12px;color:var(--muted);line-height:1.7;white-space:pre-wrap}
+.account-link{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);padding:10px 0}
+.account-card{max-width:560px}
+.auth-form{display:grid;gap:14px;margin:22px 0}
+.auth-form label{display:grid;gap:6px;color:var(--muted);font-size:13px}
+.auth-form input{border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--ink);background:white}
+.text-button{border:0;background:none;color:var(--sage);padding:8px 0}
+.auth-error{color:#a3362e}
+.auth-message{color:var(--sage)}
 @media(max-width:800px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:20;bottom:0;top:auto;height:64px;width:100%;border-right:0;border-top:1px solid var(--line);padding:6px}.brand,.sidebar-foot{display:none}.nav{height:100%;flex-direction:row;justify-content:space-around}.nav button{padding:8px 6px;flex-direction:column;gap:2px;font-size:10px}.nav button span{display:none}.main{padding:24px 16px 92px}.hero,.stats{grid-column:span 12}.hero h2{font-size:34px}.word-list,.vocab-table{grid-template-columns:1fr}.kana-grid{grid-template-columns:repeat(5,1fr)}.flashcard{min-height:390px;padding:22px}.flash-main .japanese{font-size:48px}.rating-row{grid-template-columns:repeat(2,1fr)}}

@@ -1,6 +1,6 @@
 # Kotoba
 
-A focused Japanese vocabulary learning PWA with two-direction flashcards, independent FSRS schedules, kana practice, difficult-word tracking, local progress backup, and optional Supabase synchronization.
+A focused Japanese vocabulary learning PWA with two-direction flashcards, independent FSRS schedules, kana practice, difficult-word tracking, local progress backup, and Supabase account synchronization.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ Open `http://localhost:3000`.
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local`. Supabase variables are optional for the local-first MVP:
+Copy `.env.example` to `.env.local` and set your Supabase project URL and publishable (anon) key:
 
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
@@ -39,6 +39,12 @@ npm run test:vocabulary
 
 The seed script requires the downloaded JMdict source JSON referenced by its source path.
 
+## Accounts and progress sync
+
+Use **Sign in** in the app to create an account or sign in. Email confirmation may be required depending on your Supabase Auth settings. Configure the Supabase Auth Site URL and redirect URLs to include your local app origin (for example `http://localhost:3000`) and deployed app origin.
+
+Signed-in vocabulary progress, FSRS card state, review history, and kana progress are stored in user-scoped tables protected by Row Level Security. Signed-out progress stays in this browser's local storage. Existing local progress is offered to the first signed-in account on this browser and then migrated to that account.
+
 ## Supabase
 
 Apply `supabase/migrations/20261212000000_initial_schema.sql` with the Supabase CLI:
@@ -49,7 +55,7 @@ npx supabase link --project-ref <project-ref>
 npx supabase db push
 ```
 
-The migration adds private progress, review history, kana progress and settings tables with Row Level Security.
+The migrations add vocabulary, private progress, review history, kana progress, and settings tables with Row Level Security. Run `npx supabase db push --remote` after linking to apply pending migrations.
 
 ## Validation
 
