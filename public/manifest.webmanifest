@@ -1,0 +1,10 @@
+{
+  "name": "Kotoba Japanese Vocabulary",
+  "short_name": "Kotoba",
+  "description": "Focused Japanese vocabulary and spaced-repetition flashcards",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "icons": []
+}
