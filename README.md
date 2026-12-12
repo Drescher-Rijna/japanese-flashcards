@@ -41,7 +41,13 @@ The seed script requires the downloaded JMdict source JSON referenced by its sou
 
 ## Accounts and progress sync
 
-Use **Sign in** in the app to create an account or sign in. Email confirmation may be required depending on your Supabase Auth settings. Configure the Supabase Auth Site URL and redirect URLs to include your local app origin (for example `http://localhost:3000`) and deployed app origin.
+Use **Sign in** in the app to create an account or sign in. Email confirmation may be required depending on your Supabase Auth settings. In Supabase, open **Authentication → URL Configuration**:
+
+- Set **Site URL** to `https://japanese-flashcards-three.vercel.app`.
+- Add `https://japanese-flashcards-three.vercel.app/**` and `http://localhost:3000/**` to **Redirect URLs**.
+- Keep the confirmation email template using `{{ .ConfirmationURL }}` so Supabase verifies the token before redirecting back to the app.
+
+Signup and resend-confirmation links return to the current app origin.
 
 Signed-in vocabulary progress, FSRS card state, review history, and kana progress are stored in user-scoped tables protected by Row Level Security. Signed-out progress stays in this browser's local storage. Existing local progress is offered to the first signed-in account on this browser and then migrated to that account.
 

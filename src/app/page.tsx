@@ -58,6 +58,7 @@ export default function Page() {
   const [password, setPassword] = useState("");
   const [authMessage, setAuthMessage] = useState("");
   const [authError, setAuthError] = useState("");
+  const [canResendConfirmation, setCanResendConfirmation] = useState(false);
 
   useEffect(() => {
     localStorage.setItem(userId ? `${STORAGE_KEY}:${userId}` : STORAGE_KEY, JSON.stringify(progress));
@@ -221,21 +222,45 @@ export default function Page() {
     }
     setAuthError("");
     setAuthMessage("");
+    setCanResendConfirmation(false);
     try {
       const result = authMode === "signup"
-        ? await supabase.auth.signUp({ email, password })
+        ? await supabase.auth.signUp({
+            email,
+            password,
+            options: { emailRedirectTo: window.location.origin },
+          })
         : await supabase.auth.signInWithPassword({ email, password });
       if (result.error) {
         setAuthError(result.error.message);
+        setCanResendConfirmation(authMode === "signin" && result.error.message.toLowerCase().includes("email not confirmed"));
         return;
       }
       if (authMode === "signup" && !result.data.session) {
         setAuthMessage("Account created. Check your email to confirm the address, then sign in.");
+        setCanResendConfirmation(true);
         return;
       }
       setAuthMessage("Signed in. Loading your saved progress…");
     } catch (error) {
       setAuthError(error instanceof Error ? error.message : "Authentication request failed.");
+    }
+  }
+
+  async function resendConfirmation() {
+    if (!supabase) return;
+    setAuthError("");
+    setAuthMessage("");
+    try {
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email,
+        options: { emailRedirectTo: window.location.origin },
+      });
+      if (error) setAuthError(error.message);
+      else setAuthMessage("Confirmation email sent. Check your inbox and spam folder.");
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : "Could not resend confirmation email.");
     }
   }
 
@@ -439,6 +464,7 @@ export default function Page() {
             </>}
             {authError && <p className="auth-error" role="alert">{authError}</p>}
             {authMessage && <p className="auth-message" role="status">{authMessage}</p>}
+            {canResendConfirmation && <button className="text-button" onClick={resendConfirmation}>Resend confirmation email</button>}
             {!supabase && <p className="auth-error">Supabase environment variables are missing.</p>}
           </section>
         </>}
